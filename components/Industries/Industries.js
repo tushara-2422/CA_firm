@@ -42,7 +42,7 @@ export default function Industries() {
             const photo = images.industries[industry.icon] ?? images.accounting;
             return (
               <motion.li key={industry.name} className={styles.card} variants={item} data-reveal>
-                <Image src={photo.src} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" className={styles.cover} />
+                <Image src={photo.src} alt="" fill sizes="(max-width: 900px) 100vw, 50vw" className={styles.cover} />
                 <span className={styles.shade} aria-hidden="true" />
                 <div className={styles.text}>
                   <h3 className={styles.name}>{industry.name}</h3>

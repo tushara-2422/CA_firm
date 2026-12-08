@@ -5,7 +5,7 @@
  * Check the alt text whenever you swap a photograph.
  */
 const unsplash = (id, width = 1800) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=80`;
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=90`;
 
 export const images = {
   hero: {

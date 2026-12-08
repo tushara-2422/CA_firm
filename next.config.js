@@ -12,6 +12,9 @@ const nextConfig = {
   allowedDevOrigins: ['192.168.0.104'],
   poweredByHeader: false,
   images: {
+    // Unsplash's CDN resizes and compresses each photo (see lib/imageLoader.js)
+    loader: 'custom',
+    loaderFile: './lib/imageLoader.js',
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [{ protocol: 'https', hostname: 'images.unsplash.com' }],
   },
