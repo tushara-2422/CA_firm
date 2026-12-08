@@ -10,7 +10,7 @@ export const site = {
   description:
     'Accounting, taxation, audit and financial advisory solutions for businesses and individuals.',
   contact: {
-    addressLines: ['[Office number, building name]', '[Street, area]', '[City, State, PIN code]'],
+    addressLines: ['J. P. Nagar', 'Bengaluru, Karnataka 560108'],
     phone: '+91 91234 56708',
     email: 'caqueries@co.com',
     hours: [

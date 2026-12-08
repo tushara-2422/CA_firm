@@ -16,8 +16,8 @@ const item = {
 };
 
 /*
- * Photo cards in two columns: a dimmed photograph, a large translucent number
- * cut off at the bottom-left, and the industry name and note on the right.
+ * Photo cards in two columns: a dimmed photograph with the industry name and
+ * note along the bottom.
  */
 export default function Industries() {
   return (
@@ -38,15 +38,12 @@ export default function Industries() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
         >
-          {industries.map((industry, i) => {
+          {industries.map((industry) => {
             const photo = images.industries[industry.icon] ?? images.accounting;
             return (
               <motion.li key={industry.name} className={styles.card} variants={item} data-reveal>
                 <Image src={photo.src} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" className={styles.cover} />
                 <span className={styles.shade} aria-hidden="true" />
-                <span className={styles.num} aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
                 <div className={styles.text}>
                   <h3 className={styles.name}>{industry.name}</h3>
                   <p className={styles.note}>{industry.note}</p>
