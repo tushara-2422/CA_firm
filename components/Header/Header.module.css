@@ -1,0 +1,193 @@
+/* Floating glass pill over the page */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+  padding: 14px var(--gutter);
+  transition:
+    translate 0.5s var(--ease),
+    padding 0.5s var(--ease);
+}
+
+/* Tucked away while scrolling down (Framer handles the entrance, so this uses `translate`) */
+.hidden {
+  translate: 0 -120%;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: calc(var(--container) + 40px);
+  height: 100%;
+  margin-inline: auto;
+  padding: 0 7px 0 10px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(244, 240, 254, 0.42));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(106, 79, 207, 0.06),
+    0 12px 32px -18px rgba(53, 34, 120, 0.35);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  transition:
+    background 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    max-width 0.6s var(--ease);
+}
+
+/* Faint violet sheen along the top edge of the glass */
+.inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent 10%, rgba(182, 163, 240, 0.25) 50%, transparent 90%) top / 100% 1px
+    no-repeat;
+  pointer-events: none;
+}
+
+/* After scrolling: slimmer, narrower and a little more solid */
+.scrolled {
+  padding-block: 10px;
+}
+
+.scrolled .inner {
+  max-width: calc(var(--container) - 40px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(244, 240, 254, 0.6));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 18px 40px -20px rgba(53, 34, 120, 0.45);
+}
+
+.brandWrap {
+  display: flex;
+  min-width: 0;
+}
+
+.brand > span > span:first-child {
+  width: 40px;
+  height: 40px;
+}
+
+.brand {
+  display: flex;
+  min-width: 0;
+}
+
+.nav {
+  margin-inline: auto;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: clamp(2px, 0.6vw, 8px);
+}
+
+.link {
+  position: relative;
+  display: inline-block;
+  padding: 8px clamp(12px, 1.3vw, 18px);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--speed);
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Glass pill that glides between links */
+.pill {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(106, 79, 207, 0.14);
+  border-radius: inherit;
+  box-shadow: 0 6px 16px -10px rgba(53, 34, 120, 0.45);
+}
+
+.link:hover,
+.link.active {
+  color: var(--ink);
+}
+
+.ctaWrap {
+  flex: none;
+}
+
+.cta {
+  min-height: 42px;
+  padding-inline: 22px;
+  white-space: nowrap;
+}
+
+.toggle {
+  display: none;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(106, 79, 207, 0.14);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: background 0.3s;
+}
+
+.toggle:hover {
+  background: var(--white);
+}
+
+@media (max-width: 960px) {
+  .nav {
+    display: none;
+  }
+
+  .toggle {
+    display: grid;
+  }
+
+  .ctaWrap {
+    margin-left: auto;
+  }
+
+  .ctaWrap + .toggle {
+    margin-left: 0;
+  }
+
+  .inner {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ctaWrap {
+    display: none;
+  }
+
+  /* Keep the menu button on the right even with the button hidden */
+  .ctaWrap + .toggle {
+    margin-left: auto;
+  }
+
+  .brand span span span:last-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .inner {
+    transition: none;
+  }
+}

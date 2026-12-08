@@ -1,0 +1,11 @@
+/* Light, minimal landing page */
+.landing {
+  background: var(--bg);
+  color: var(--ink-2);
+}
+
+.landing h1,
+.landing h2,
+.landing h3 {
+  color: var(--ink);
+}

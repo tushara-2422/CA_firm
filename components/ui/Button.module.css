@@ -1,0 +1,94 @@
+.button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease), color 0.4s var(--ease);
+}
+
+.button svg {
+  flex: none;
+  transition: transform 0.4s var(--ease);
+}
+
+.button:hover svg {
+  transform: translateX(3px);
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+/* Fill that rises from the bottom on hover */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease);
+}
+
+.button:hover::before {
+  transform: none;
+}
+
+.gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.gold::before {
+  background: var(--gold-light);
+}
+
+.navy {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.navy::before {
+  background: var(--accent);
+}
+
+.outlineLight {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: var(--white);
+}
+
+.outlineLight::before {
+  background: var(--white);
+}
+
+.outlineLight:hover {
+  color: var(--navy);
+}
+
+.outlineDark {
+  background: var(--paper);
+  border-color: var(--hairline);
+  color: var(--ink);
+}
+
+.outlineDark::before {
+  background: var(--ink);
+}
+
+.outlineDark:hover {
+  border-color: var(--ink);
+  color: var(--white);
+}

@@ -1,0 +1,138 @@
+.block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid transparent;
+  transition: border-color var(--speed) var(--ease);
+}
+
+.block:hover,
+.block:focus-within {
+  border-color: var(--gold);
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.block:has(.link:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.media {
+  position: relative;
+  flex: 1 0 auto;
+  min-height: 260px;
+  overflow: hidden;
+  background: var(--navy-royal);
+}
+
+.photo {
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+.block:hover .photo {
+  transform: scale(1.045);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.icon {
+  margin-bottom: 28px;
+  color: var(--gold);
+}
+
+.title {
+  font-size: clamp(1.7rem, 2.3vw, 2.15rem);
+}
+
+.summary {
+  max-width: 48ch;
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  column-gap: 24px;
+  margin-top: 22px;
+  font-size: 0.88rem;
+}
+
+.items li {
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 24px;
+  color: var(--gold-ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.more svg {
+  transition: transform var(--speed) var(--ease);
+}
+
+.block:hover .more svg {
+  transform: translate(3px, -3px);
+}
+
+/* Photograph-led */
+.image .body {
+  background: var(--white);
+}
+
+/* Solid navy, typography-led */
+.navy .body {
+  flex: 1;
+  background: var(--navy);
+}
+
+.navy .title {
+  color: var(--white);
+}
+
+.navy .summary,
+.navy .items {
+  color: var(--text-on-navy);
+}
+
+.navy .items li {
+  border-color: var(--line-on-navy);
+}
+
+.navy .more {
+  color: var(--gold);
+}
+
+/* Open, outlined, typography-led */
+.paper {
+  border-color: var(--line);
+}
+
+.paper .body {
+  flex: 1;
+  background: transparent;
+}

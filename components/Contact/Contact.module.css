@@ -1,0 +1,127 @@
+.section {
+  padding-block: var(--section-space);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 7vw, 112px);
+  align-items: start;
+}
+
+.details {
+  scroll-margin-top: 40px;
+}
+
+.lead {
+  max-width: 40ch;
+  margin-top: 24px;
+}
+
+.list {
+  margin-top: 40px;
+  border-top: 1px solid var(--hairline);
+}
+
+.list > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.list dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 2;
+  text-transform: uppercase;
+}
+
+.list dd {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.list a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s var(--ease);
+}
+
+.list a:hover {
+  background-size: 100% 1px;
+}
+
+.list address span,
+.hour {
+  display: block;
+}
+
+.hour {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hour span:first-child {
+  color: var(--muted);
+}
+
+/* ---------- Map (styled here for MapPanel) ---------- */
+.map {
+  display: grid;
+  place-items: center;
+  height: 200px;
+  margin-top: 28px;
+  overflow: hidden;
+  background: var(--lav);
+  border-radius: 20px;
+}
+
+.map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(1) contrast(1.05);
+}
+
+.map p {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.map strong {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* ---------- Form card ---------- */
+.formPanel {
+  padding: clamp(28px, 4vw, 52px);
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 28px;
+  box-shadow: 0 40px 80px -50px rgba(53, 34, 120, 0.45);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .list > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

@@ -1,0 +1,62 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--accent);
+  border-radius: 12px;
+  color: var(--white);
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.name {
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.descriptor {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+
+
+.onDark .mark {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.onDark .name {
+  color: var(--white);
+}
+
+.onDark .descriptor {
+  color: var(--text-on-navy);
+}
+
+@media (max-width: 380px) {
+  .name {
+    font-size: 1.05rem;
+  }
+}

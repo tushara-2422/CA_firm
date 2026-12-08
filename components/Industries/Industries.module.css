@@ -1,0 +1,150 @@
+.section {
+  padding-block: var(--section-space);
+  background: var(--paper);
+}
+
+.head {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.head h2 {
+  max-width: 14ch;
+  margin-inline: auto;
+}
+
+/* ---------- Photo cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px);
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  min-height: 200px;
+  border-radius: 24px;
+  background: var(--ink);
+}
+
+.cover {
+  z-index: -2;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+/* Warm-dark veil so the text reads on any photograph */
+.shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 16, 30, 0.55) 0%, rgba(20, 16, 30, 0.72) 55%, rgba(20, 16, 30, 0.8) 100%);
+  transition: background 0.6s var(--ease);
+}
+
+/* Large translucent number, cut off by the bottom edge */
+.num {
+  position: absolute;
+  left: 22px;
+  bottom: -0.22em;
+  color: rgba(255, 255, 255, 0.28);
+  font-family: var(--serif);
+  font-size: clamp(5.5rem, 9vw, 8.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  transition:
+    color 0.6s var(--ease),
+    translate 0.8s var(--ease);
+}
+
+.text {
+  grid-column: 2;
+  align-self: center;
+  padding: 28px 28px 28px 0;
+}
+
+.section .name {
+  color: var(--white);
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.note {
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+@media (hover: hover) {
+  .card:hover .cover {
+    transform: scale(1.06);
+  }
+
+  .card:hover .shade {
+    background: linear-gradient(90deg, rgba(60, 40, 130, 0.45) 0%, rgba(30, 22, 60, 0.78) 55%, rgba(20, 16, 30, 0.85) 100%);
+  }
+
+  .card:hover .num {
+    color: rgba(182, 163, 240, 0.55);
+    translate: 0 -10px;
+  }
+}
+
+/* ---------- Closing line ---------- */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.footTitle {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.footText {
+  margin-top: 6px;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .card {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    min-height: 180px;
+  }
+
+  .text {
+    padding: 22px 20px 22px 0;
+  }
+
+  .num {
+    left: 14px;
+    font-size: 5rem;
+  }
+}

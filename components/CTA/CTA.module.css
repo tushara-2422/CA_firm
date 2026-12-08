@@ -1,0 +1,652 @@
+/* Extra room on top so the phone can rise above the banner */
+.section {
+  padding-top: calc(var(--section-space) + 110px);
+  padding-bottom: var(--section-space);
+  background: var(--paper);
+}
+
+/* ---------- Banner ---------- */
+.banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: 300px;
+  background: #2f2e33;
+  border-radius: 26px;
+  color: var(--text-on-navy);
+}
+
+.content {
+  padding: clamp(36px, 5vw, 64px);
+}
+
+.section .title {
+  max-width: 16ch;
+  color: var(--white);
+  font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.text {
+  max-width: 46ch;
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.98rem;
+}
+
+.actions {
+  margin-top: 28px;
+}
+
+/* White pill button */
+.section .cta {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+
+/* ---------- Right-hand visual ---------- */
+/* Clipped only along the bottom, so the phone stands up out of the top edge */
+.visual {
+  position: relative;
+  align-self: stretch;
+  min-height: 300px;
+  clip-path: inset(-400px -400px 0 -400px);
+}
+
+/* Soft violet light behind the devices, kept inside the banner */
+.halo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 0 26px 26px 0;
+  pointer-events: none;
+}
+
+.halo::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -60%;
+  width: 120%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(124, 92, 230, 0.45) 0%, rgba(106, 79, 207, 0.12) 38%, transparent 62%);
+  transform: translateX(-50%);
+}
+
+/* ---------- Phone ---------- */
+.phoneWrap {
+  position: absolute;
+  z-index: 2;
+  left: 26%;
+  bottom: -120px;
+}
+
+.phone {
+  position: relative;
+  width: 240px;
+  height: 560px;
+  padding: 9px;
+  background: linear-gradient(145deg, #4a4a50 0%, #121215 35%, #0b0b0d 65%, #3a3a3f 100%);
+  border-radius: 44px;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.22),
+    inset 0 0 0 4px #1a1a1d,
+    0 40px 70px -24px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+/* Side buttons */
+.phone::before,
+.phone::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: #2b2b30;
+}
+
+.phone::before {
+  top: 120px;
+  left: -3px;
+  height: 56px;
+  box-shadow: 0 -40px 0 0 #2b2b30;
+}
+
+.phone::after {
+  top: 150px;
+  right: -3px;
+  height: 74px;
+}
+
+.glare {
+  position: absolute;
+  inset: 9px;
+  border-radius: 35px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 32%);
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  overflow: hidden;
+  padding: 10px 14px 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #f6f3ff 100%);
+  border-radius: 35px;
+  color: var(--ink);
+  font-size: 10px;
+}
+
+.statusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 6px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.island {
+  width: 68px;
+  height: 20px;
+  background: #0b0b0d;
+  border-radius: 999px;
+}
+
+.battery {
+  position: relative;
+  width: 20px;
+  height: 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+}
+
+.battery::after {
+  content: '';
+  position: absolute;
+  inset: 1px 4px 1px 1px;
+  background: var(--ink);
+  border-radius: 1px;
+}
+
+.appHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.greeting {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.screen small {
+  display: block;
+  color: var(--muted);
+  font-size: 8.5px;
+  font-weight: 500;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, var(--accent), #8f76e8);
+  border-radius: 50%;
+  color: var(--white);
+  font-size: 9px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px -4px rgba(106, 79, 207, 0.7);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 8px;
+}
+
+.tileDark,
+.tileLight {
+  padding: 10px;
+  border-radius: 14px;
+}
+
+.tileDark {
+  background: linear-gradient(150deg, #1d1b24, #0f0e13);
+  color: var(--white);
+}
+
+.tileDark small {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.tileLight {
+  background: var(--lav);
+}
+
+.tiles strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+
+.tileNote {
+  display: block;
+  margin-top: 6px;
+  color: var(--accent);
+  font-size: 8.5px;
+  font-weight: 600;
+}
+
+.progress {
+  display: block;
+  height: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent-light);
+  border-radius: inherit;
+}
+
+.chart {
+  padding: 10px;
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px -12px rgba(60, 40, 120, 0.4);
+}
+
+.chartHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chartTag {
+  padding: 2px 6px;
+  background: var(--bg-alt);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 7.5px;
+  font-weight: 600;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin-top: 6px;
+}
+
+.reminders {
+  display: grid;
+  gap: 6px;
+}
+
+.reminders li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.reminderText {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Small round status marker */
+.tick {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--accent-light);
+  border-radius: 50%;
+}
+
+.tickDone {
+  background: #3d9a63;
+  border-color: #3d9a63;
+  box-shadow: inset 0 0 0 2.5px var(--white);
+}
+
+.reminders em {
+  padding: 3px 7px;
+  background: var(--lav);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 8px;
+  font-style: normal;
+}
+
+.reminders .done {
+  background: #e8f5ec;
+  color: #2f7a4b;
+}
+
+.tabBar {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: auto;
+  padding: 5px;
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  font-size: 8.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tabBar span {
+  flex: 1;
+  padding: 6px 0;
+  border-radius: 999px;
+  text-align: center;
+}
+
+.tabBar .tabActive {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* ---------- Black card ---------- */
+.cardWrap {
+  position: absolute;
+  z-index: 3;
+  left: calc(26% + 165px);
+  bottom: -30px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 212px;
+  height: 310px;
+  padding: 18px;
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 7px),
+    radial-gradient(120% 80% at 100% 100%, rgba(124, 92, 230, 0.5), transparent 60%),
+    linear-gradient(160deg, #2a2930 0%, #0b0b0d 70%);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 36px 60px -24px rgba(0, 0, 0, 0.85);
+  color: var(--white);
+  rotate: 5deg;
+}
+
+/* Light that sweeps across the card every few seconds */
+.sheen {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.16) 50%, transparent 58%);
+  transform: translateX(-60%);
+  animation: sheen 5.5s ease-in-out 1.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-60%);
+  }
+  45%,
+  100% {
+    transform: translateX(60%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheen {
+    animation: none;
+  }
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cardMark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.cardBrand {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.chip {
+  position: relative;
+  width: 34px;
+  height: 26px;
+  margin-top: 28px;
+  margin-left: auto;
+  background: linear-gradient(135deg, #f1eef8, #a9a5b6 55%, #e3e0ea);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+/* Contact lines on the chip */
+.chip::after {
+  content: '';
+  position: absolute;
+  inset: 7px 5px;
+  border-top: 1px solid rgba(0, 0, 0, 0.18);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+}
+
+.cardName {
+  margin-top: auto;
+  margin-left: auto;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-align: right;
+}
+
+.cardFoot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.cardFoot small {
+  display: block;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 8px;
+  font-weight: 500;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+  .phoneWrap {
+    left: 16%;
+  }
+
+  .cardWrap {
+    left: calc(16% + 155px);
+  }
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-top: var(--section-space);
+  }
+
+  .banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content {
+    padding-bottom: 12px;
+  }
+
+  .visual {
+    min-height: 360px;
+  }
+
+  .halo {
+    border-radius: 0 0 26px 26px;
+  }
+
+  .phoneWrap {
+    left: 50%;
+    bottom: -150px;
+    margin-left: -170px;
+  }
+
+  .cardWrap {
+    left: 50%;
+    margin-left: -10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .actions > * {
+    width: 100%;
+  }
+
+  .visual {
+    min-height: 330px;
+  }
+
+  .phoneWrap {
+    bottom: -170px;
+    margin-left: -150px;
+  }
+
+  .phone {
+    width: 210px;
+    height: 490px;
+  }
+
+  .cardWrap {
+    margin-left: -10px;
+  }
+
+  .card {
+    width: 158px;
+    height: 232px;
+    padding: 14px;
+  }
+
+  .chip {
+    margin-top: 18px;
+  }
+
+  .cardName {
+    font-size: 15px;
+  }
+
+  .cardBrand {
+    font-size: 9px;
+  }
+}
+
+/* ---------- Scrolling feed inside the phone ---------- */
+.feedViewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  margin-inline: -4px;
+  padding-inline: 4px;
+  /* Soft fade where the feed meets the status bar and tab bar */
+  mask-image: linear-gradient(180deg, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+}
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block: 6px 12px;
+  will-change: transform;
+}
+
+.block {
+  padding: 10px;
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+}
+
+.docs {
+  display: grid;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.docs li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.docs em {
+  padding: 3px 7px;
+  background: var(--lav);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 8px;
+  font-style: normal;
+}
+
+.docs .done {
+  background: #e8f5ec;
+  color: #2f7a4b;
+}
+
+.advisor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: linear-gradient(150deg, #1d1b24, #0f0e13);
+  border-radius: 14px;
+  color: var(--white);
+  font-weight: 600;
+}
+
+.advisor small {
+  color: rgba(255, 255, 255, 0.6);
+}

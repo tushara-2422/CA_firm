@@ -1,0 +1,30 @@
+.hero {
+  padding-block: clamp(48px, 7vw, 100px);
+  background: var(--navy);
+}
+
+.crumbs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: var(--gold);
+  font-size: 0.85rem;
+}
+
+.crumbs a:hover {
+  text-decoration: underline;
+}
+
+.title {
+  max-width: 20ch;
+  color: var(--white);
+  font-size: clamp(2.3rem, 4.8vw, 4rem);
+  font-weight: 500;
+}
+
+.intro {
+  max-width: 60ch;
+  margin-top: 22px;
+  color: var(--text-on-navy);
+  font-size: 1.08rem;
+}

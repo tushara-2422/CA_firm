@@ -1,0 +1,14 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy-royal);
+}
+
+.layer {
+  position: absolute;
+  inset: -6% 0;
+}
+
+.image {
+  object-fit: cover;
+}

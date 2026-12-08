@@ -1,0 +1,94 @@
+.section {
+  padding-block: var(--section-space);
+  background: var(--bg-alt);
+}
+
+.head {
+  margin-bottom: clamp(40px, 5vw, 64px);
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cards > li {
+  display: flex;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px 24px 0;
+  overflow: hidden;
+  background: var(--lav-2);
+  border-radius: var(--radius-lg);
+  transition: translate 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+
+.card:hover {
+  translate: 0 -8px;
+  box-shadow: 0 30px 60px -30px rgba(53, 34, 120, 0.35);
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+
+
+.card > p {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+
+.photo {
+  position: relative;
+  flex: none;
+  height: 190px;
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+}
+
+.cover {
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+
+.card:hover .cover {
+  transform: scale(1.06);
+}
+
+/* The middle card is dark ink */
+.dark .card {
+  background: var(--ink);
+}
+
+.dark .card h3 {
+  color: var(--white);
+}
+
+.dark .card > p {
+  color: var(--text-on-navy);
+}
+
+
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

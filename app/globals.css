@@ -1,0 +1,273 @@
+:root {
+  /* ---- Soft lavender palette ---- */
+  --bg: #fcfbff;
+  --bg-alt: #f4f0fe;
+  --paper: #ffffff;
+  --lav: #efe9fd; /* tinted panels */
+  --lav-2: #e3d9fb;
+  --ink: #15131a; /* headings, dark cards, primary buttons */
+  --ink-2: #47434f; /* body */
+  --muted: #6f6a7a; /* secondary text, AA on white */
+  --hairline: rgba(21, 19, 26, 0.09);
+  --accent: #6a4fcf; /* violet, AA for text on white */
+  --accent-light: #b6a3f0;
+
+  /* Legacy names still used by inner pages and shared components */
+  --brass: var(--accent);
+  --navy: #15131a;
+  --navy-royal: #25212e;
+  --navy-deep: #0f0d13;
+  --gold: #b6a3f0;
+  --gold-light: #d7cbf8;
+  --gold-ink: #5a3fc0;
+  --ivory: #f4f0fe;
+  --white: #ffffff;
+  --charcoal: #2b2833;
+  --grey: #777777;
+  --text-muted: #625d6d;
+  --text-on-navy: #c3bfcc;
+  --line: var(--hairline);
+  --line-on-navy: rgba(255, 255, 255, 0.12);
+  --error: #a3301f;
+  --success: #1f6b45;
+  --surface: #ffffff;
+  --surface-2: var(--bg-alt);
+  --border-dark: var(--hairline);
+  --text-light: var(--ink);
+  --muted-light: var(--muted);
+  --accent-soft: rgba(106, 79, 207, 0.08);
+  --accent-rgb: 106, 79, 207;
+  --bg-rgb: 252, 251, 255;
+
+  --serif: var(--font-display, Manrope), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: var(--font-sans, Inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --header-h: 84px;
+  --container: 1200px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --section-space: clamp(80px, 10vw, 140px);
+  --radius: 2px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --speed: 0.35s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--charcoal);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none; /* the display serif has one weight: never fake bold */
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+dl,
+dd,
+figure,
+address {
+  margin: 0;
+  font-style: normal;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.heading {
+  font-size: clamp(2.25rem, 4.4vw, 3.6rem);
+  letter-spacing: -0.005em;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  color: var(--gold-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.label::before {
+  content: '';
+  flex: none;
+  width: 36px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.lead {
+  color: var(--text-muted);
+  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  max-width: 62ch;
+}
+
+/* Section tag: a small lavender pill, e.g. <p class="eyebrow">About Us</p> */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 6px 16px;
+  background: var(--lav);
+  border: 1px solid var(--lav-2);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Section heading scale shared by the landing page */
+.h-section {
+  font-size: clamp(1.85rem, 3.5vw, 2.85rem);
+}
+
+.h-section em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 18px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-parallax] {
+    transform: none !important;
+  }
+
+  [data-wipe] {
+    clip-path: none !important;
+  }
+}
+
+/* ---------- Phones: slightly smaller type ---------- */
+@media (max-width: 560px) {
+  body {
+    font-size: 0.94rem;
+  }
+
+  .h-section {
+    font-size: 1.65rem;
+  }
+
+  .heading {
+    font-size: 1.9rem;
+  }
+}
